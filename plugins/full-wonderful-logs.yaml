@@ -9,7 +9,8 @@ show-fulllogs:
   args:
     - -c
     - |
-      if command -v tspin >/dev/null 2>&1; then
+      if command -v tspin; then
         kubectl logs -c "$NAME" "$POD" -n "$NAMESPACE" --context "$CONTEXT" | tspin | bat
       else
         kubectl logs -c "$NAME" "$POD" -n "$NAMESPACE" --context "$CONTEXT" | ccze --raw-ansi | bat
+      fi
